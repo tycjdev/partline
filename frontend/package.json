@@ -1,0 +1,24 @@
+{
+  "name": "partline-web",
+  "version": "1.0.0",
+  "description": "Partline: load a 3D assembly, split it into parts, and generate 2D drawings.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "demo": "node scripts/make-demo.mjs"
+  },
+  "keywords": [],
+  "author": "TYCJ",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "jspdf": "^4.2.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "private": true,
+  "type": "module"
+}

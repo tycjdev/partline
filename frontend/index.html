@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b2430'/%3E%3Cpath d='M16 4.5v23' stroke='%23f59e6c' stroke-width='1.6' stroke-dasharray='2 2.2'/%3E%3Cellipse cx='16' cy='9' rx='7' ry='2.7' fill='%23fff'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='3.4' fill='%23ea580c'/%3E%3Cellipse cx='16' cy='23.4' rx='7' ry='2.7' fill='%23fff'/%3E%3C/svg%3E" />
+    <title>Partline</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar" id="topbar" hidden>
+        <a class="brand" href="#/"><span class="brand-logo" id="brandLogo"></span><span class="brand-name" id="brandName">Partline</span></a>
+        <nav class="tabs" id="tabs" aria-label="Main"></nav>
+        <div class="topbar-end">
+          <button class="btn btn-quote" id="btnQuote" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 3h4v15H4V6h4l1-3Z"/><path d="M8 11h8M8 15h5"/></svg>
+            <span class="btn-quote-text">My quote</span> <span class="badge zero" id="quoteCount">0</span>
+          </button>
+          <a class="btn" id="btnSignIn" href="#/login" hidden>Sign in</a>
+          <div class="user-menu" id="userMenu" hidden>
+            <button class="user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Your account"><span class="avatar" id="userAvatar"></span></button>
+            <div class="user-pop" id="userPop" hidden>
+              <div class="user-pop-head"><b id="userPopName"></b><small id="userPopRole"></small></div>
+              <a href="#/account">Your details and password</a>
+              <button id="btnSignOut">Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="auth" id="authView" hidden></main>
+      <main class="page" id="homeView" hidden></main>
+      <main class="page" id="productsView" hidden></main>
+      <main class="page" id="quotesView" hidden></main>
+      <main class="page" id="settingsView" hidden></main>
+      <main class="page" id="accountView" hidden></main>
+
+      <main class="store" id="storeView" hidden>
+        <section class="stage">
+          <div class="stage-head" id="stageHead"></div>
+          <div class="stage-viewport" id="storeViewport"></div>
+          <div class="stage-foot">
+            <span class="stage-hint" id="stageHint">Tap a part to see it</span>
+            <label class="slider">Take apart <input type="range" id="storeExplode" min="0" max="100" value="30" /></label>
+          </div>
+        </section>
+        <section class="catalogue">
+          <div class="catalogue-bar">
+            <input id="storeSearch" type="search" placeholder="Part name or number" aria-label="Find a part of this machine" />
+            <div class="chips" id="storeCats"></div>
+          </div>
+          <div class="part-rows" id="storeGrid"></div>
+          <aside class="part-detail" id="partDetail" hidden></aside>
+        </section>
+      </main>
+
+      <main class="editor" id="editorView" hidden>
+        <div class="editor-bar" id="editorBar"></div>
+        <section class="editor-stage" id="editorStage">
+          <div class="editor-viewport" id="editorViewport"></div>
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-card">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+              <h2>Drop the 3D model of your machine here</h2>
+              <p>GLB or glTF works best. OBJ, STL, FBX and 3MF also work. Ask whoever drew the machine to export one of these.</p>
+              <div class="dropzone-actions">
+                <button class="btn btn-primary btn-lg" id="btnOpen">Choose a file</button>
+                <button class="btn btn-lg" id="btnSample">Use a sample machine</button>
+              </div>
+              <input type="file" id="fileInput" multiple hidden accept=".glb,.gltf,.bin,.obj,.stl,.fbx,.3mf,.png,.jpg,.jpeg" />
+            </div>
+          </div>
+          <div class="stage-foot" id="editorTools" hidden>
+            <button class="btn btn-small" id="btnSolo">Show only this part</button>
+            <label class="slider">Take apart <input type="range" id="editorExplode" min="0" max="100" value="0" /></label>
+          </div>
+        </section>
+        <section class="editor-side" id="editorSide"></section>
+      </main>
+
+      <main class="present" id="presentView" hidden>
+        <div class="present-viewport" id="presentViewport"></div>
+        <div class="present-top">
+          <h1 id="presentProduct"></h1>
+          <div class="present-tools">
+            <label class="toggle"><input type="checkbox" id="presPrices" /> Prices</label>
+            <label class="toggle"><input type="checkbox" id="presExplode" /> Take apart</label>
+            <label class="toggle"><input type="checkbox" id="presSolo" /> One part at a time</label>
+            <button class="btn btn-small" id="presExit">Close</button>
+          </div>
+        </div>
+        <div class="present-card" id="presentCard"></div>
+        <div class="present-nav">
+          <button class="pnav" id="presPrev" aria-label="Previous part">‹</button>
+          <div class="present-steps" id="presentSteps"></div>
+          <button class="pnav" id="presNext" aria-label="Next part">›</button>
+        </div>
+      </main>
+    </div>
+
+    <div class="loading" id="loading" hidden><div class="spinner"></div><span id="loadingText">Loading…</span></div>
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <div class="modal" id="sheetModal" hidden>
+      <div class="sheet-shell" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="modal-head">
+          <h2 id="sheetTitle">Drawing</h2>
+          <div class="modal-actions">
+            <button class="btn" id="btnSvg">SVG</button>
+            <button class="btn btn-primary" id="btnPdf">Download PDF</button>
+            <button class="btn btn-ghost btn-x" id="btnCloseSheet" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="sheet-preview" id="sheetPreview"></div>
+          <details class="sheet-options" id="sheetOptions">
+            <summary>Paper, units and title</summary>
+            <form class="sheet-settings" id="sheetSettings">
+              <label class="field"><span>Paper</span>
+                <select name="size">
+                  <option value="A4">A4</option>
+                  <option value="A3" selected>A3</option>
+                  <option value="A2">A2</option>
+                  <option value="Letter">Letter</option>
+                  <option value="Tabloid">Tabloid (11×17)</option>
+                </select>
+              </label>
+              <label class="field"><span>Units</span>
+                <select name="units"><option value="mm">Millimetres</option><option value="in">Inches</option></select>
+              </label>
+              <label class="field"><span>View layout</span>
+                <select name="projection"><option value="third">Third angle (US)</option><option value="first">First angle (Europe, Asia)</option></select>
+              </label>
+              <label class="field"><span>Title</span><input name="title" /></label>
+              <label class="field"><span>Part number</span><input name="partNo" /></label>
+              <label class="field"><span>Material</span><input name="material" /></label>
+              <label class="field"><span>Company</span><input name="company" /></label>
+              <label class="field"><span>Drawn by</span><input name="drawnBy" placeholder="Initials" /></label>
+              <label class="field"><span>Revision</span><input name="rev" value="A" /></label>
+              <label class="check"><input type="checkbox" name="hidden" /> <span>Show hidden edges, dashed</span></label>
+              <label class="check"><input type="checkbox" name="iso" checked /> <span>Add a 3D view</span></label>
+              <label class="check"><input type="checkbox" name="dims" checked /> <span>Show sizes</span></label>
+            </form>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="scrim" id="quoteScrim" hidden></div>
+    <aside class="drawer" id="quoteDrawer" role="dialog" aria-label="Your quote" hidden></aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

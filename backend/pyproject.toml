@@ -1,0 +1,35 @@
+[project]
+name = "partline"
+version = "1.0.0"
+description = "Partline: a B2B spare-parts store built from 3D models."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.13",
+  "argon2-cffi>=23.1",
+  "cryptography>=43",
+  "pydantic-settings>=2.4",
+  "python-multipart>=0.0.9",
+  "email-validator>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["partline_api*"]
+
+[tool.setuptools.package-data]
+partline_api = ["demo/*.glb", "demo/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

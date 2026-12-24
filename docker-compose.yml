@@ -1,0 +1,42 @@
+# Partline: one command to run it.
+#   cp .env.example .env      (then set PARTLINE_DB_PASSWORD)
+#   docker compose up -d --build
+# Then open http://localhost:8080
+# With PARTLINE_DEMO=true (the default in .env.example) a demo store with two machines,
+# three accounts and a few quotes is added the first time it starts.
+name: partline
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: partline
+      POSTGRES_USER: partline
+      POSTGRES_PASSWORD: ${PARTLINE_DB_PASSWORD:?Set PARTLINE_DB_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partline -d partline"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    image: partline:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PARTLINE_DATABASE_URL: postgresql+psycopg://partline:${PARTLINE_DB_PASSWORD}@db:5432/partline
+    ports:
+      - "${PARTLINE_BIND:-127.0.0.1}:${PARTLINE_PORT:-8080}:8080"
+    volumes:
+      - models:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  models:
