@@ -11,6 +11,8 @@ There are no online payments. Money is handled the way you handle it today.
 
 ![A pump taken apart on screen, with one part in red and its price and stock beside it](docs/img/part.jpg)
 
+**New here?** [Watch the setup guide](https://youtu.be/r1euG34ZEpw) or [read it](https://tycj.dev/blog/partline-spare-parts-store-guide/).
+
 | | |
 | --- | --- |
 | ![The owner's list of parts with prices, stock and days to make](docs/img/prices.jpg) | ![A quote the buyer can accept or decline](docs/img/quote.jpg) |
